@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DailyGain – Investment Platform Concept 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --accent: #10b981;
+            --bg-start: #0f172a;
+            --bg-end: #1e293b;
+            --card-bg: rgba(30, 41, 59, 0.85); /* Increased opacity for better readability */
+            --border: rgba(255, 255, 255, 0.15);
+            --text: #f8fafc; /* Brighter white for main text */
+            --text-muted: #cbd5e1; /* Lighter gray for secondary text */
+            --feature-bg: rgba(51, 65, 85, 0.7); /* Slightly lighter slate for feature cards */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #ffffff; /* Pure white for headings */
+        }
+        .navbar {
+            background: rgba(15, 23, 39, 0.9) !important;
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent) !important;
+        }
+        .hero {
+            padding: 10rem 0 8rem;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(79, 70, 229, 0.15), transparent 60%);
+            pointer-events: none;
+        }
+        .display-4 {
+            font-size: 4rem;
+            line-height: 1.1;
+        }
+        .lead {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #e2e8f0;
+        }
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 0.85rem 2.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+        }
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+        /* Enhanced feature cards for better readability */
+        .feature-card {
+            background: var(--feature-bg);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            height: 100%;
+            transition: all 0.4s ease;
+        }
+        .feature-card:hover {
+            background: rgba(51, 65, 85, 0.9);
+            transform: translateY(-8px);
+        }
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: rgba(79, 70, 229, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+        }
+        .feature-card h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .stats-card {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            color: #ffffff;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        .testimonial-card {
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 1rem;
+            padding: 2rem;
+            height: 100%;
+        }
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+        }
+        .deposit-modal .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            color: var(--text);
+        }
+        .deposit-modal .form-control {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .deposit-modal .form-control:focus {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(79,70,229,0.25);
+            color: var(--text);
+        }
+        footer {
+            background: rgba(15, 23, 39, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        @media (max-width: 992px) {
+            .display-4 { font-size: 3rem; }
+            .hero { padding: 8rem 0 6rem; }
+        }
+        @media (max-width: 768px) {
+            .display-4 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#">DailyGain</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-4">
+                    <li class="nav-item"><a class="nav-link" href="#overview">Overview</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero text-center text-white position-relative">
+        <div class="container position-relative">
+            <h1 class="display-4 mb-4">Earn ₦200 Daily Interest</h1>
+            <p class="lead mb-5">A professional 2025 fintech concept project demonstrating modern investment platform design with daily passive income features.</p>
+            <button class="btn btn-primary btn-lg me-3" data-bs-toggle="modal" data-bs-target="#depositModal">Deposit & Start Earning</button>
+            <a href="dashboard.html" class="btn btn-outline-light btn-lg">View Dashboard</a>
+
+            <div class="row mt-5 g-5 justify-content-center">
+                <div class="col-md-4">
+                    <div class="card stats-card p-4 text-center">
+                        <div class="display-5 fw-bold" style="color: var(--accent);">₦200</div>
+                        <p class="mb-0">Guaranteed Daily Return</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stats-card p-4 text-center">
+                        <div class="display-5 fw-bold" style="color: var(--accent);">24/7</div>
+                        <p class="mb-0">Instant Crediting</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card stats-card p-4 text-center">
+                        <div class="display-5 fw-bold" style="color: var(--accent);">100%</div>
+                        <p class="mb-0">Secure & Transparent</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5 py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-8">
+                <h2 id="overview" class="section-title mb-4">Project Overview</h2>
+                <p>DailyGain is a high-fidelity frontend prototype showcasing a cutting-edge investment platform concept for 2025. Built with Bootstrap 5.3, modern typography, glassmorphism, and interactive elements.</p>
+
+                <h2 id="features" class="section-title mt-5 mb-4">Key Features</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="bi bi-wallet2"></i></div>
+                            <h4>Daily Earnings</h4>
+                            <p>Automatically credited ₦200 every day with real-time tracking.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+                            <h4>Bank-Level Security</h4>
+                            <p>Advanced encryption concepts illustrated throughout.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="bi bi-phone"></i></div>
+                            <h4>Fully Responsive</h4>
+                            <p>Seamless experience across all devices.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                            <h4>Interactive Dashboard</h4>
+                            <p>Live charts, realtime updates, and portfolio insights.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 id="testimonials" class="section-title mt-5 mb-4">What Our Nigerian Users Say</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://photos.peopleimages.com/picture/202311/2962945-portrait-business-woman-and-smile-with-arms-crossed-for-pride-confidence-and-working-in-human-resources-agency-in-nigeria.-happy-african-employee-hr-manager-or-expert-staff-in-professional-company-fit_400_400.jpg" alt="Adaeze O." class="testimonial-avatar me-3">
+                                <div>
+                                    <h5 class="mb-0">Adaeze O.</h5>
+                                    <small class="text-muted">Entrepreneur, Lagos</small>
+                                </div>
+                            </div>
+                            <p class="fst-italic">"DailyGain don change my life o! The ₦200 daily credit dey enter steady, no wahala. I don tell all my friends for Lagos about am. Best investment app for Naija!"</p>
+                            <div class="text-warning">★★★★★</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://media.gettyimages.com/id/2022496011/photo/african-happy-man-and-portrait-of-business-owner-with-confidence-or-pride-as-entrepreneur.jpg?s=612x612&w=gi&k=20&c=zjLWFjdlsSHXIf9IKrEXkXASBv6PWhvhGZoICNYtUQo=" alt="Chukwudi N." class="testimonial-avatar me-3">
+                                <div>
+                                    <h5 class="mb-0">Chukwudi N.</h5>
+                                    <small class="text-muted">Trader, Abuja</small>
+                                </div>
+                            </div>
+                            <p class="fst-italic">"As a busy trader for Abuja, I need something reliable. DailyGain dey deliver every day without fail. The dashboard clean, and the returns sweet. God bless this platform!"</p>
+                            <div class="text-warning">★★★★★</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://www.shutterstock.com/image-photo/portrait-smile-black-woman-business-260nw-2568883493.jpg" alt="Funmi A." class="testimonial-avatar me-3">
+                                <div>
+                                    <h5 class="mb-0">Funmi A.</h5>
+                                    <small class="text-muted">Teacher, Port Harcourt</small>
+                                </div>
+                            </div>
+                            <p class="fst-italic">"I was skeptical at first, but after seeing the daily ₦200 enter my account like clockwork, I come believe. E don help me save plenty money without stress."</p>
+                            <div class="text-warning">★★★★★</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://img.freepik.com/premium-photo/happy-crossed-arms-portrait-businessman-city-with-pride-finance-capital-gain-travel-smile-african-male-financial-advisor-from-nigeria-with-confidence-career-urban-town_590464-514214.jpg" alt="Emeka I." class="testimonial-avatar me-3">
+                                <div>
+                                    <h5 class="mb-0">Emeka I.</h5>
+                                    <small class="text-muted">IT Professional, Enugu</small>
+                                </div>
+                            </div>
+                            <p class="fst-italic">"The app modern and easy to use. Seeing my balance grow every day motivate me to invest more. Na the best side hustle for Nigerian youth like me."</p>
+                            <div class="text-warning">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 id="how-it-works" class="section-title mt-5 mb-4">How It Works</h2>
+                <ol class="list-group list-group-numbered mb-4">
+                    <li class="list-group-item bg-transparent border-0 py-3 text-white">Click "Deposit & Start Earning" to open the secure deposit form</li>
+                    <li class="list-group-item bg-transparent border-0 py-3 text-white">Enter your desired investment amount and payment details</li>
+                    <li class="list-group-item bg-transparent border-0 py-3 text-white">Confirm to activate daily ₦200 interest credits</li>
+                    <li class="list-group-item bg-transparent border-0 py-3 text-white">Monitor growth on your personal dashboard</li>
+                </ol>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="position-sticky" style="top: 100px;">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2426&q=80" class="img-fluid rounded-4 shadow-lg" alt="Professional fintech dashboard on multiple screens" style="max-width: 100%;">
+                    <p class="text-center text-muted mt-3 small">Conceptual 2025 investment dashboard with realtime analytics.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div class="modal fade deposit-modal" id="depositModal" tabindex="-1" aria-labelledby="depositModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h3 class="modal-title" id="depositModalLabel">Deposit Funds to Start Earning</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="lead text-center mb-5">Invest any amount and begin receiving <strong>₦200 daily interest</strong> immediately.</p>
+                    <form id="depositForm">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label for="amount" class="form-label">Deposit Amount (₦)</label>
+                                <input type="number" class="form-control form-control-lg" id="amount" placeholder="e.g. 50000" min="1000" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="paymentMethod" class="form-label">Payment Method</label>
+                                <select class="form-select form-select-lg" id="paymentMethod" required>
+                                    <option value="" disabled selected>Choose...</option>
+                                    <option value="bank-transfer">Bank Transfer</option>
+                                    <option value="card">Debit/Credit Card</option>
+                                    <option value="ussd">USSD</option>
+                                    <option value="wallet">Mobile Wallet</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="accountName" class="form-label">Account Holder Name</label>
+                            <input type="text" class="form-control" id="accountName" placeholder="Full name as on bank account" required>
+                        </div>
+
+                        <div class="mt-4 text-center">
+                            <p class="text-muted small">By depositing, you agree to our terms and understand this is a frontend concept demonstration.</p>
+                        </div>
+
+                        <div class="d-grid mt-5">
+                            <button type="button" class="btn btn-primary btn-lg" onclick="handleDeposit()">
+                                Confirm Deposit & Activate Earnings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-5 mt-5">
+        <div class="container text-center">
+            <p class="mb-1">© 2025 DailyGain Investment Platform – Professional Frontend Concept Project</p>
+            <p class="text-muted small mb-0">For educational, portfolio, and demonstration purposes only. Now with improved readability on feature cards.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        // Active navbar highlighting on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('h2[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Simulated deposit handler (for demo)
+        function handleDeposit() {
+            const amount = document.getElementById('amount').value;
+            if (amount && amount >= 1000) {
+                alert(`Success! ₦${parseInt(amount).toLocaleString()} deposit confirmed.\nYou will now earn ₦200 daily.\nRedirecting to dashboard...`);
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                alert('Please enter a valid amount (minimum ₦1,000).');
+            }
+        }
+    </script>
+</body>
+</html>

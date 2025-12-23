@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DailyGain Dashboard – Concept 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --accent: #10b981;
+            --bg-start: #0f172a;
+            --bg-end: #1e293b;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --border: rgba(255, 255, 255, 0.15);
+            --text: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%); color: var(--text); min-height: 100vh; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #ffffff; }
+        .navbar { background: rgba(15, 23, 39, 0.9) !important; backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 1rem; backdrop-filter: blur(12px); }
+        .balance-display { font-size: 3.5rem; font-weight: 700; color: var(--accent); }
+        .referral-code { font-family: monospace; font-size: 1.4rem; letter-spacing: 2px; background: rgba(79, 70, 229, 0.2); padding: 0.75rem 1.5rem; border-radius: 0.75rem; user-select: all; }
+        .copy-btn { cursor: pointer; transition: all 0.3s ease; }
+        .copy-btn:hover { background: var(--primary) !important; }
+        .ussd-code { font-family: monospace; font-size: 1.8rem; letter-spacing: 0.5rem; background: #000; color: #0f0; padding: 1rem; border-radius: 0.75rem; text-align: center; }
+        .empty-state { text-align: center; padding: 3rem; color: var(--text-muted); }
+        .empty-state i { font-size: 4rem; opacity: 0.5; margin-bottom: 1rem; }
+        .payment-tab .nav-link.active { background: var(--primary); border-color: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">DailyGain</a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                    <i class="bi bi-gear"></i> Settings
+                </button>
+                <a href="index.html" class="btn btn-outline-light">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5 mt-5">
+        <div class="row mb-5 text-center">
+            <div class="col-12">
+                <h1 class="display-5">Welcome, <span id="welcomeName">User</span>!</h1>
+                <p class="lead">Your investment journey starts here</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h4>Current Balance</h4>
+                    <div class="balance-display" id="currentBalance">₦0</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h4>Today's Earnings</h4>
+                    <div class="balance-display" id="todayEarnings">₦0</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h4>Total Earned</h4>
+                    <div class="balance-display" id="totalEarned">₦0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-8">
+                <div class="card p-4">
+                    <h3 class="mb-4">Earnings Over Time</h3>
+                    <div id="earningsEmpty" class="empty-state">
+                        <i class="bi bi-graph-up"></i>
+                        <p>No earnings yet. Make your first deposit to start growing!</p>
+                    </div>
+                    <canvas id="earningsChart" style="display: none;"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card p-4">
+                    <h4>Portfolio Allocation</h4>
+                    <div id="allocationEmpty" class="empty-state">
+                        <i class="bi bi-pie-chart"></i>
+                        <p>Your portfolio will appear here after your first deposit</p>
+                    </div>
+                    <canvas id="allocationChart" style="display: none;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card p-4">
+                    <h3 class="mb-4">Recent Transactions</h3>
+                    <div id="transactionsEmpty" class="empty-state">
+                        <i class="bi bi-receipt"></i>
+                        <p>No transactions yet. Your activity will appear here</p>
+                    </div>
+                    <div class="table-responsive" id="transactionsTable" style="display: none;">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card p-4">
+                    <h4>Quick Actions</h4>
+                    <button class="btn btn-primary w-100 mb-3" data-bs-toggle="modal" data-bs-target="#depositModal">Deposit Funds</button>
+                    <button class="btn btn-outline-light w-100 mb-3" id="withdrawBtn" disabled data-bs-toggle="modal" data-bs-target="#withdrawModal">Withdraw Earnings</button>
+                </div>
+
+                <div class="card p-4 mt-4 text-center">
+                    <h4>Your Referral Code</h4>
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <div class="referral-code" id="referralCode">Loading...</div>
+                        <button class="btn btn-primary copy-btn" onclick="copyReferral()"><i class="bi bi-clipboard"></i></button>
+                    </div>
+                    <p class="mt-3 small text-muted">Share with friends to earn bonuses</p>
+                </div>
+
+                <div class="card p-4 mt-4">
+                    <h4>Investment Progress</h4>
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar bg-warning" id="progressBar" style="width: 0%">0% to First Milestone</div>
+                    </div>
+                    <small>Deposit ₦10,000 to unlock withdrawals</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal with Multiple Nigerian Methods -->
+    <div class="modal fade" id="depositModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="background: var(--card-bg); color: var(--text); border: 1px solid var(--border);">
+                <div class="modal-header border-0">
+                    <h3 class="modal-title">Deposit Funds</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="lead text-center mb-4">Choose a payment method</p>
+
+                    <ul class="nav nav-tabs payment-tab mb-4 justify-content-center" id="paymentTab">
+                        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#bankTransfer">Bank Transfer</button></li>
+                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ussd">USSD</button></li>
+                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#card">Card</button></li>
+                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#wallet">Wallet</button></li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="bankTransfer">
+                            <div class="text-center">
+                                <p>Transfer to:</p>
+                                <div class="p-3 bg-dark rounded mb-4">
+                                    <p><strong>Bank:</strong> GTBank</p>
+                                    <p><strong>Account:</strong> 0123456789</p>
+                                    <p><strong>Name:</strong> DailyGain Ltd</p>
+                                </div>
+                                <input type="number" class="form-control text-center mb-3" id="bankAmount" placeholder="Amount (₦)" min="1000">
+                                <button class="btn btn-primary w-100" onclick="simulateDeposit('Bank Transfer')">Simulate Deposit</button>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="ussd">
+                            <div class="text-center">
+                                <p>Dial on your phone:</p>
+                                <div class="ussd-code">*737*000*AMOUNT*0123456789#</div>
+                                <p class="mt-3 small text-muted">Replace AMOUNT with desired value</p>
+                                <input type="number" class="form-control text-center mt-4 mb-3" id="ussdAmount" placeholder="Amount (₦)" min="1000">
+                                <button class="btn btn-success w-100" onclick="simulateDeposit('USSD')">Simulate Payment</button>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="card">
+                            <div class="text-center">
+                                <p>Enter card details (simulated)</p>
+                                <input type="text" class="form-control mb-3" placeholder="Card Number">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-6"><input type="text" class="form-control" placeholder="MM/YY"></div>
+                                    <div class="col-6"><input type="text" class="form-control" placeholder="CVV"></div>
+                                </div>
+                                <input type="number" class="form-control mb-3" id="cardAmount" placeholder="Amount (₦)" min="1000">
+                                <button class="btn btn-primary w-100" onclick="simulateDeposit('Card Payment')">Pay Now (Simulate)</button>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="wallet">
+                            <div class="text-center">
+                                <p>Send to OPay/Palmpay:</p>
+                                <p><strong>Phone:</strong> 08123456789</p>
+                                <input type="number" class="form-control text-center mt-4 mb-3" id="walletAmount" placeholder="Amount (₦)" min="1000">
+                                <button class="btn btn-warning w-100" onclick="simulateDeposit('Mobile Wallet')">Send (Simulate)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="depositResult" class="mt-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div class="modal fade" id="withdrawModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--card-bg); color: var(--text);">
+                <div class="modal-header">
+                    <h3>Withdrawals Locked</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p>Deposit ₦10,000 or refer 15 users to unlock withdrawals</p>
+                    <button class="btn btn-primary btn-lg w-100" disabled>Locked</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content" style="background: var(--card-bg); color: var(--text);">
+                <div class="modal-header">
+                    <h3><i class="bi bi-gear-fill me-2"></i> Account Settings</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" class="rounded-circle" style="width:120px;height:120px;border:4px solid var(--primary);">
+                        <h5 id="settingsFullName">Loading...</h5>
+                        <p class="text-muted" id="settingsJoinDate">Member since ...</p>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label>First Name</label><input type="text" class="form-control" id="settingsFirstName"></div>
+                        <div class="col-md-6"><label>Last Name</label><input type="text" class="form-control" id="settingsLastName"></div>
+                        <div class="col-12"><label>Email</label><input type="email" class="form-control" id="settingsEmail"></div>
+                        <div class="col-12"><label>Phone</label><input type="tel" class="form-control" id="settingsPhone"></div>
+                    </div>
+                    <button class="btn btn-primary btn-lg w-100 mt-4" onclick="saveSettings()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let activity = {
+            balance: 0,
+            totalDeposits: 0,
+            totalEarned: 0,
+            dailyEarnings: 0,
+            lastDailyCredit: null,
+            transactions: []
+        };
+
+        window.addEventListener('load', () => {
+            const savedActivity = localStorage.getItem('dailyGainActivity');
+            if (savedActivity) {
+                activity = JSON.parse(savedActivity);
+                updateDashboard();
+            } else {
+                showEmptyStates();
+            }
+
+            const savedUser = localStorage.getItem('dailyGainUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                document.getElementById('welcomeName').textContent = user.fullName;
+                document.getElementById('settingsFullName').textContent = user.fullName;
+                document.getElementById('settingsJoinDate').textContent = `Member since ${user.joinDate}`;
+                document.getElementById('settingsFirstName').value = user.firstName;
+                document.getElementById('settingsLastName').value = user.lastName;
+                document.getElementById('settingsEmail').value = user.email;
+                document.getElementById('settingsPhone').value = user.phone;
+            }
+
+            document.getElementById('referralCode').textContent = generateReferralCode();
+        });
+
+        function generateReferralCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = 'DG-';
+            for (let i = 0; i < 9; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+            return code;
+        }
+
+        function copyReferral() {
+            const code = document.getElementById('referralCode').textContent;
+            navigator.clipboard.writeText(code);
+            const btn = document.querySelector('.copy-btn');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+            setTimeout(() => btn.innerHTML = orig, 2000);
+        }
+
+        function showEmptyStates() {
+            document.getElementById('earningsEmpty').style.display = 'block';
+            document.getElementById('earningsChart').style.display = 'none';
+            document.getElementById('allocationEmpty').style.display = 'block';
+            document.getElementById('allocationChart').style.display = 'none';
+            document.getElementById('transactionsEmpty').style.display = 'block';
+            document.getElementById('transactionsTable').style.display = 'none';
+            document.getElementById('withdrawBtn').disabled = true;
+        }
+
+        function addTransaction(description, amount) {
+            const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            activity.transactions.unshift({ date: today, description, amount });
+            if (activity.transactions.length > 10) activity.transactions.pop();
+
+            activity.balance += amount;
+            if (amount > 0) activity.totalDeposits += amount;
+            else activity.totalEarned += Math.abs(amount);
+
+            localStorage.setItem('dailyGainActivity', JSON.stringify(activity));
+            updateDashboard();
+        }
+
+        function updateDashboard() {
+            document.getElementById('currentBalance').textContent = `₦${activity.balance.toLocaleString()}`;
+            document.getElementById('todayEarnings').textContent = `₦${activity.dailyEarnings.toLocaleString()}`;
+            document.getElementById('totalEarned').textContent = `₦${activity.totalEarned.toLocaleString()}`;
+
+            const progress = activity.totalDeposits >= 10000 ? 100 : (activity.totalDeposits / 10000) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressBar').textContent = `${Math.round(progress)}%`;
+
+            if (activity.totalDeposits >= 10000) document.getElementById('withdrawBtn').disabled = false;
+
+            if (activity.transactions.length > 0) {
+                document.getElementById('transactionsEmpty').style.display = 'none';
+                document.getElementById('transactionsTable').style.display = 'block';
+                const tbody = document.getElementById('transactionsBody');
+                tbody.innerHTML = '';
+                activity.transactions.forEach(t => {
+                    const row = `<tr><td>${t.date}</td><td>${t.description}</td><td class="${t.amount > 0 ? 'text-success' : 'text-danger'}">${t.amount > 0 ? '+' : ''}₦${Math.abs(t.amount).toLocaleString()}</td><td><span class="badge bg-success">Completed</span></td></tr>`;
+                    tbody.innerHTML += row;
+                });
+            }
+
+            if (activity.balance > 0) {
+                document.getElementById('earningsEmpty').style.display = 'none';
+                document.getElementById('earningsChart').style.display = 'block';
+                document.getElementById('allocationEmpty').style.display = 'none';
+                document.getElementById('allocationChart').style.display = 'block';
+                renderCharts();
+            }
+        }
+
+        function renderCharts() {
+            new Chart(document.getElementById('earningsChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Start', 'Day 5', 'Day 10', 'Today'],
+                    datasets: [{
+                        label: 'Balance',
+                        data: [0, activity.balance * 0.3, activity.balance * 0.6, activity.balance],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { responsive: true }
+            });
+
+            new Chart(document.getElementById('allocationChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Deposits', 'Earnings'],
+                    datasets: [{
+                        data: [activity.totalDeposits, activity.totalEarned],
+                        backgroundColor: ['#4f46e5', '#10b981']
+                    }]
+                },
+                options: { responsive: true, cutout: '60%' }
+            });
+        }
+
+        function simulateDeposit(method) {
+            let amount = 0;
+            if (method === 'Bank Transfer') amount = parseInt(document.getElementById('bankAmount').value) || 0;
+            if (method === 'USSD') amount = parseInt(document.getElementById('ussdAmount').value) || 0;
+            if (method === 'Card Payment') amount = parseInt(document.getElementById('cardAmount').value) || 0;
+            if (method === 'Mobile Wallet') amount = parseInt(document.getElementById('walletAmount').value) || 0;
+
+            if (amount < 1000) {
+                document.getElementById('depositResult').innerHTML = '<div class="alert alert-danger">Minimum ₦1,000</div>';
+                return;
+            }
+
+            addTransaction(`Deposit via ${method}`, amount);
+            document.getElementById('depositResult').innerHTML = `<div class="alert alert-success">₦${amount.toLocaleString()} deposited via ${method}!</div>`;
+            setTimeout(() => bootstrap.Modal.getInstance(document.getElementById('depositModal')).hide(), 2000);
+        }
+
+        // Daily earnings
+        setInterval(() => {
+            if (activity.totalDeposits > 0) {
+                const today = new Date().toLocaleDateString();
+                if (activity.lastDailyCredit !== today) {
+                    activity.dailyEarnings = 200;
+                    activity.lastDailyCredit = today;
+                    addTransaction('Daily Interest Credit', 200);
+                }
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
